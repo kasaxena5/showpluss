@@ -1,0 +1,238 @@
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-height: clamp(480px, 38.5vw, var(--layout-hero-height));
+  padding: var(--space-96);
+  background: var(--color-green-700);
+  color: var(--color-card);
+}
+
+.hero-viewport {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+
+.hero-track {
+  display: flex;
+  height: 100%;
+  transition: transform 800ms ease-in-out;
+}
+
+.hero-slide {
+  position: relative;
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+}
+
+.hero-image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgb(11 79 34 / 0.7), rgb(0 0 0 / 0.6)),
+    var(--gradient-hero-overlay);
+  content: "";
+  pointer-events: none;
+}
+
+.hero-content {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-24);
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hero-heading {
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-hero);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-hero);
+  letter-spacing: var(--letter-spacing-hero);
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  padding: var(--space-24) var(--space-43);
+  border-radius: var(--radius-pill);
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--font-size-hero-button);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-hero-button);
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.hero-cta:hover {
+  background: var(--color-gold-500);
+}
+
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: var(--border-width-carousel) solid var(--color-on-dark);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.hero-arrow-previous {
+  left: var(--space-48);
+}
+
+.hero-arrow-next {
+  right: var(--space-48);
+}
+
+.hero-arrow:hover {
+  background: var(--color-green-700);
+}
+
+.hero-indicators {
+  position: absolute;
+  bottom: var(--space-12);
+  left: 50%;
+  display: flex;
+  transform: translateX(-50%);
+}
+
+.hero-indicator {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  cursor: pointer;
+}
+
+.hero-indicator span {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-dot);
+  background: var(--color-card);
+  opacity: var(--opacity-carousel-dot);
+}
+
+.hero-indicator[aria-current="true"] span {
+  width: 28px;
+  background: var(--color-yellow);
+  opacity: 1;
+}
+
+.hero-indicator:hover span {
+  opacity: 1;
+}
+
+.hero-cta:focus-visible,
+.hero-arrow:focus-visible,
+.hero-indicator:focus-visible {
+  outline: 2px solid var(--color-card);
+  outline-offset: 4px;
+}
+
+.hero-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .hero-heading {
+    font-size: 48px;
+    line-height: 56px;
+  }
+
+  .hero-cta {
+    padding: var(--space-16) var(--space-32);
+    font-size: var(--font-size-h3);
+    line-height: var(--line-height-h3);
+  }
+
+  .hero-arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hero-arrow-previous {
+    left: var(--space-24);
+  }
+
+  .hero-arrow-next {
+    right: var(--space-24);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 440px;
+    padding: var(--space-96) var(--space-24);
+  }
+
+  .hero-heading {
+    font-size: var(--font-size-h2);
+    line-height: var(--line-height-h2);
+    letter-spacing: var(--letter-spacing-h2-style);
+  }
+
+  .hero-cta {
+    padding: var(--space-16) var(--space-24);
+    font-size: var(--font-size-button);
+    line-height: var(--line-height-button);
+  }
+
+  .hero-arrow {
+    top: auto;
+    bottom: var(--space-12);
+    transform: none;
+  }
+
+  .hero-arrow-previous {
+    left: var(--space-16);
+  }
+
+  .hero-arrow-next {
+    right: var(--space-16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-track {
+    transition: none;
+  }
+}
