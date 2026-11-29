@@ -35,3 +35,16 @@
   font-size: var(--font-size-section-body);
   line-height: var(--line-height-section-body);
 }
+
+@media (max-width: 1024px) {
+  .overview-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-24);
+  }
+}
+
+@media (max-width: 640px) {
+  .overview {
+    padding-inline: var(--space-16);
+  }
+}

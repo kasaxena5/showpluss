@@ -10,4 +10,6 @@ Build responsive, accessible, statically generated pages with reusable component
 
 - [Design tokens](Web/src/styles/tokens.css): extracted colors, gradients, typography, spacing, radii, and desktop reference dimensions.
 - [Local font declarations](Web/src/styles/fonts.css): Figtree, Plus Jakarta Sans, and Bricolage Grotesque. Font files and their SIL Open Font Licenses are in [public/fonts](Web/public/fonts).
-- [Design assets](Web/public/assets): SVG brand symbol, photographs, illustration sheets, and icons. 
+- [Design assets](Web/public/assets): SVG brand symbol, photographs, illustration sheets, and icons.
+
+Section styles use tablet (`1024px`) and phone (`640px`) media queries, with shared responsive typography, spacing, and radii in the design tokens. Phone layouts stack content, cards, project galleries, and form fields while keeping the desktop design unchanged. Navigation switches to a hamburger menu at `1200px`.

@@ -114,3 +114,36 @@
   --layout-input-height: 48px;
   --layout-textarea-height: 120px;
 }
+
+@media (max-width: 1024px) {
+  :root {
+    --font-size-h2: 40px;
+    --line-height-h2: 48px;
+    --letter-spacing-h2-style: -1px;
+    --font-size-section-body: 18px;
+    --line-height-section-body: 28px;
+    --radius-panel: 64px;
+    --radius-contact: 40px;
+    --layout-section-padding: 64px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --font-size-h2: 32px;
+    --line-height-h2: 40px;
+    --font-size-section-body: 17px;
+    --font-size-card-heading: 20px;
+    --line-height-card-heading: 26px;
+    --font-size-chip: 16px;
+    --line-height-chip: 24px;
+    --font-size-country: 14px;
+    --line-height-country: 22px;
+    --font-size-project-caption: 18px;
+    --line-height-project-caption: 24px;
+    --radius-panel: 40px;
+    --radius-contact: 32px;
+    --layout-section-padding: 48px;
+    --layout-gallery-tile-height: 220px;
+  }
+}
