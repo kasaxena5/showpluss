@@ -144,17 +144,16 @@
   font-size: var(--font-size-button);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-button);
+  cursor: pointer;
 }
 
-.contact-submit:disabled {
-  cursor: not-allowed;
+.contact-submit:hover {
+  background: var(--color-gold-500);
 }
 
-.contact-form-status {
-  margin: var(--space-12) 0 0;
-  color: var(--color-muted);
-  font-size: var(--font-size-body-small);
-  line-height: var(--line-height-body-small);
+.contact-submit:focus-visible {
+  outline: 2px solid var(--color-green-700);
+  outline-offset: 4px;
 }
 
 @media (max-width: 1024px) {

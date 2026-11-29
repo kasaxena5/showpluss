@@ -1,6 +1,13 @@
+import { EXTERNAL_LINKS } from "@/constants/external-links";
+
 export default function ContactForm() {
   return (
-    <form className="contact-form" method="post" aria-labelledby="contact-form-heading">
+    <form
+      className="contact-form"
+      action={EXTERNAL_LINKS.contact.submit}
+      method="post"
+      aria-labelledby="contact-form-heading"
+    >
       <h3 id="contact-form-heading" className="contact-form-heading">Online query</h3>
       <div className="contact-form-fields">
         <div className="contact-field">
@@ -27,7 +34,7 @@ export default function ContactForm() {
           <label htmlFor="contact-phone">Phone</label>
           <input
             id="contact-phone"
-            name="phone"
+            name="number"
             type="tel"
             autoComplete="tel"
           />
@@ -50,17 +57,9 @@ export default function ContactForm() {
           <textarea id="contact-message" name="message" rows={4} required />
         </div>
       </div>
-      <button
-        className="contact-submit"
-        type="submit"
-        disabled
-        aria-describedby="contact-form-status"
-      >
+      <button className="contact-submit" type="submit">
         Send message
       </button>
-      <p id="contact-form-status" className="contact-form-status">
-        Message submission is not available yet.
-      </p>
     </form>
   );
 }
