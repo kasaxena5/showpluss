@@ -5,6 +5,56 @@ import { ASSETS } from "@/constants/assets";
 import { SECTION_IDS } from "@/constants/routes";
 import "@/styles/about-services.css";
 
+const categories = [
+  "Plastics, Printing & Packaging",
+  "Building Material & Construction Equipments",
+  "Engineering",
+  "ICT & Telecom",
+  "Oil & Gas",
+  "Energy",
+  "Health & Pharma",
+  "Food Processing & Packaging",
+  "Housewares",
+  "Home Furnishings & Textiles",
+  "Food & Drink",
+  "Apparel",
+  "Beauty & Cosmetics",
+  "Fashion Accessories",
+  "Leather",
+  "Gifts & Handicrafts",
+  "Food Ingredients",
+];
+
+const countries = [
+  { label: "India", image: ASSETS.countries.india },
+  { label: "China", image: ASSETS.countries.china },
+  { label: "Japan", image: ASSETS.countries.japan },
+  { label: "Australia", image: ASSETS.countries.australia },
+  { label: "Singapore", image: ASSETS.countries.singapore },
+  { label: "Vietnam", image: ASSETS.countries.vietnam },
+  { label: "Sri Lanka", image: ASSETS.countries.sriLanka },
+  { label: "Middle East", image: ASSETS.countries.middleEast },
+  { label: "Turkey", image: ASSETS.countries.turkey },
+  { label: "CIS Region", image: ASSETS.countries.cisRegion },
+  { label: "Africa", image: ASSETS.countries.africa },
+  { label: "Europe", image: ASSETS.countries.europe },
+  { label: "USA", image: ASSETS.countries.usa },
+];
+
+function divideIntoRows<T>(items: T[], maxPerRow: number) {
+  const rowCount = Math.ceil(items.length / maxPerRow);
+  const rows: T[][] = [];
+  let start = 0;
+
+  for (let remaining = rowCount; remaining > 0; remaining--) {
+    const size = Math.ceil((items.length - start) / remaining);
+    rows.push(items.slice(start, start + size));
+    start += size;
+  }
+
+  return rows;
+}
+
 export default function ServicesSection() {
   return (
     <section id={SECTION_IDS.services} className="services" aria-labelledby="services-heading">
@@ -46,25 +96,30 @@ export default function ServicesSection() {
         </ul>
         <h3 className="services-subheading">Product segments we cater to</h3>
       </div>
-      <ul className="services-categories" aria-label="Product categories">
-        <CategoryChip label="Plastics, Printing & Packaging" />
-        <CategoryChip label="Building Material & Construction Equipments" />
-        <CategoryChip label="Engineering" />
-        <CategoryChip label="ICT & Telecom" />
-        <CategoryChip label="Oil & Gas" />
-        <CategoryChip label="Energy" />
-        <CategoryChip label="Health & Pharma" />
-        <CategoryChip label="Food Processing & Packaging" />
-        <CategoryChip label="Housewares" />
-        <CategoryChip label="Home Furnishings & Textiles" />
-        <CategoryChip label="Food & Drink" />
-        <CategoryChip label="Apparel" />
-        <CategoryChip label="Beauty & Cosmetics" />
-        <CategoryChip label="Fashion Accessories" />
-        <CategoryChip label="Leather" />
-        <CategoryChip label="Gifts & Handicrafts" />
-        <CategoryChip label="Food Ingredients" />
-      </ul>
+      <div className="services-categories">
+        <ul className="services-categories-accessible" aria-label="Product categories">
+          {categories.map((label) => <CategoryChip key={label} label={label} />)}
+        </ul>
+        {[
+          { name: "desktop", maxPerRow: 9 },
+          { name: "tablet", maxPerRow: 6 },
+          { name: "mobile", maxPerRow: 4 },
+        ].map(({ name, maxPerRow }) => (
+          <div className={`services-categories-layout services-categories-${name}`} aria-hidden="true" key={name}>
+            {divideIntoRows(categories, maxPerRow).map((row, index) => (
+              <div className="services-categories-row" key={index}>
+                <div className="services-categories-track">
+                  {[0, 1, 2, 3].map((copy) => (
+                    <ul className="services-categories-group" key={copy}>
+                      {row.map((label) => <CategoryChip key={label} label={label} />)}
+                    </ul>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
       <div className="about-services-content services-worldwide">
         <h3 className="about-services-heading">
           Exhibition design and management{" "}
@@ -79,21 +134,32 @@ export default function ServicesSection() {
           </p>
         </div>
       </div>
-      <ul className="services-countries" aria-label="Countries and regions">
-        <CountryFlag label="India" image={ASSETS.countries.india} />
-        <CountryFlag label="China" image={ASSETS.countries.china} />
-        <CountryFlag label="Japan" image={ASSETS.countries.japan} />
-        <CountryFlag label="Australia" image={ASSETS.countries.australia} />
-        <CountryFlag label="Singapore" image={ASSETS.countries.singapore} />
-        <CountryFlag label="Vietnam" image={ASSETS.countries.vietnam} />
-        <CountryFlag label="Sri Lanka" image={ASSETS.countries.sriLanka} />
-        <CountryFlag label="Middle East" image={ASSETS.countries.middleEast} />
-        <CountryFlag label="Turkey" image={ASSETS.countries.turkey} />
-        <CountryFlag label="CIS Region" image={ASSETS.countries.cisRegion} />
-        <CountryFlag label="Africa" image={ASSETS.countries.africa} />
-        <CountryFlag label="Europe" image={ASSETS.countries.europe} />
-        <CountryFlag label="USA" image={ASSETS.countries.usa} />
-      </ul>
+      <div className="services-countries">
+        <ul className="services-countries-accessible" aria-label="Countries and regions">
+          {countries.map(({ label }) => <li key={label}>{label}</li>)}
+        </ul>
+        {[
+          { name: "desktop", maxPerRow: 7 },
+          { name: "tablet", maxPerRow: 5 },
+          { name: "mobile", maxPerRow: 3 },
+        ].map(({ name, maxPerRow }) => (
+          <div className={`services-countries-layout services-countries-${name}`} aria-hidden="true" key={name}>
+            {divideIntoRows(countries, maxPerRow).map((row, index) => (
+              <div className="services-countries-row" key={index}>
+                <div className="services-countries-track">
+                  {[0, 1, 2, 3].map((copy) => (
+                    <ul className="services-countries-group" key={copy}>
+                      {row.map(({ label, image }) => (
+                        <CountryFlag key={label} label={label} image={image} />
+                      ))}
+                    </ul>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
