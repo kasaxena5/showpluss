@@ -9,9 +9,9 @@ import "@/styles/hero.css";
 
 const slides = [
   ASSETS.photographs.heroIndiaPavilion,
-  ASSETS.photographs.heroIndiaPavilion,
-  ASSETS.photographs.heroIndiaPavilion,
-  ASSETS.photographs.heroIndiaPavilion,
+  ASSETS.photographs.showcaseTradeFair,
+  ASSETS.photographs.heroChinaPavilion,
+  ASSETS.photographs.heroExhibitionStand,
 ];
 
 export default function HeroSection() {
