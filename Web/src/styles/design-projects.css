@@ -1,5 +1,6 @@
 .design-projects {
   padding: var(--layout-section-padding) var(--space-24);
+  overflow: clip;
   background: var(--color-card);
   font-family: var(--font-body);
   scroll-margin-top: var(--layout-header-height);
@@ -43,6 +44,58 @@
 
 .design-projects-description p {
   margin: 0;
+}
+
+.design-projects-showcase {
+  --showcase-slide-width: min(63vw, 1091px);
+  --showcase-gap: clamp(16px, 3.24vw, 56px);
+  width: 100vw;
+  margin-top: var(--space-69);
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+}
+
+.design-projects-showcase:focus-visible {
+  outline: 2px solid var(--color-green-highlight);
+  outline-offset: -2px;
+}
+
+.design-projects-showcase-track {
+  display: flex;
+  width: max-content;
+  margin-left: calc((100vw - var(--showcase-slide-width)) / 2 - var(--showcase-slide-width) - var(--showcase-gap));
+  animation: project-showcase-reel 180s linear infinite;
+}
+
+.design-projects-showcase:hover .design-projects-showcase-track,
+.design-projects-showcase:focus-within .design-projects-showcase-track {
+  animation-play-state: paused;
+}
+
+.design-projects-showcase-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--showcase-gap);
+  margin: 0;
+  padding: 0 var(--showcase-gap) 0 0;
+  list-style: none;
+}
+
+.design-projects-showcase-slide {
+  position: relative;
+  flex: 0 0 var(--showcase-slide-width);
+  width: var(--showcase-slide-width);
+  aspect-ratio: 4 / 3;
+}
+
+.design-projects-showcase-slide img {
+  object-fit: cover;
+}
+
+@keyframes project-showcase-reel {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .design-capabilities {
@@ -139,6 +192,15 @@
     padding-inline: var(--space-16);
   }
 
+  .design-projects-showcase {
+    --showcase-slide-width: 85vw;
+    margin-top: var(--space-40);
+  }
+
+  .design-projects-showcase-track {
+    animation-duration: 90s;
+  }
+
   .design-capabilities,
   .design-projects-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -152,5 +214,20 @@
   .project-card:first-child,
   .project-card:last-child {
     grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .design-projects-showcase {
+    overflow-x: auto;
+  }
+
+  .design-projects-showcase-track {
+    margin-left: 0;
+    animation: none;
+  }
+
+  .design-projects-showcase-group[aria-hidden="true"] {
+    display: none;
   }
 }
