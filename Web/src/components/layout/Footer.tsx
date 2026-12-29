@@ -11,10 +11,10 @@ export default function Footer() {
       <Link href={ROUTES.home} className="footer-brand">
         <Image
           className="footer-logo"
-          src={ASSETS.brand.symbol}
+          src={ASSETS.brand.logo}
           alt=""
-          width={60}
-          height={69}
+          width={70}
+          height={65}
         />
         <span>Show Pluss Expo</span>
       </Link>

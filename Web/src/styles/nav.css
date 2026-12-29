@@ -29,6 +29,9 @@
 .navbar-logo {
   display: block;
   flex-shrink: 0;
+  width: 64px;
+  height: 60px;
+  object-fit: contain;
 }
 
 .navbar-toggle {
@@ -90,8 +93,8 @@
   }
 
   .navbar-logo {
-    width: 40px;
-    height: auto;
+    width: 52px;
+    height: 49px;
   }
 
   .navbar-toggle {
