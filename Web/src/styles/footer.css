@@ -32,6 +32,9 @@
 .footer-logo {
   display: block;
   flex-shrink: 0;
+  width: 70px;
+  height: 65px;
+  object-fit: contain;
 }
 
 .footer-links {
@@ -93,8 +96,8 @@
   }
 
   .footer-logo {
-    width: 40px;
-    height: auto;
+    width: 52px;
+    height: 49px;
   }
 
   .footer-links {

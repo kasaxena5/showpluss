@@ -8,6 +8,7 @@ import "@/styles/about-services.css";
 const categories = [
   "Plastics, Printing & Packaging",
   "Building Material & Construction Equipments",
+  "Agriculture",
   "Engineering",
   "ICT & Telecom",
   "Oil & Gas",
@@ -69,6 +70,11 @@ export default function ServicesSection() {
             image={ASSETS.illustrations.services.internationalExhibitions}
           />
           <ServiceCard
+            title="Design & construction"
+            description="Exhibition space designed and built in India and overseas."
+            image={ASSETS.illustrations.services.designConstruction}
+          />
+          <ServiceCard
             title="Assisting Indian exhibitors and visitor delegations"
             description="To trade fairs overseas, and vice versa."
             image={ASSETS.illustrations.services.exhibitorDelegations}
@@ -82,16 +88,6 @@ export default function ServicesSection() {
             title="Trade fair logistics"
             description="Shipping and handling for your stand and products, so everything arrives on time."
             image={ASSETS.illustrations.services.tradeFairLogistics}
-          />
-          <ServiceCard
-            title="Design & construction"
-            description="Exhibition space designed and built in India and overseas."
-            image={ASSETS.illustrations.services.designConstruction}
-          />
-          <ServiceCard
-            title="Design & construction"
-            description="Exhibition space designed and built in India and overseas."
-            image={ASSETS.illustrations.services.travelDelegations}
           />
         </ul>
         <h3 className="services-subheading">Product segments we cater to</h3>

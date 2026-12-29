@@ -12,7 +12,7 @@ const showcaseImages = [
   { src: ASSETS.photographs.projectThailandPavilion, alt: "Thailand tourism pavilion" },
   { src: ASSETS.photographs.projectSchoolExi, alt: "SchoolExI exhibition stand" },
   { src: ASSETS.photographs.projectLargeFormatStand, alt: "White Thailand tourism exhibition stand" },
-  { src: ASSETS.photographs.projectCustomBooth, alt: "Medika Bazaar exhibition booth" },
+  { src: ASSETS.photographs.showcaseTradeFair, alt: "Expo Bazaar exhibition booth" },
 ];
 
 export default function DesignProjectsSection() {
@@ -80,7 +80,7 @@ export default function DesignProjectsSection() {
           />
           <ProjectCard
             caption="Custom booth"
-            image={ASSETS.photographs.projectCustomBooth}
+            image={ASSETS.photographs.showcaseTradeFair}
           />
           <ProjectCard
             caption="Brand-led design"

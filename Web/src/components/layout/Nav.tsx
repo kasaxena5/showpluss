@@ -43,10 +43,10 @@ export default function Nav() {
       >
         <Image
           className="navbar-logo"
-          src={ASSETS.brand.symbol}
+          src={ASSETS.brand.logo}
           alt=""
-          width={50}
-          height={57}
+          width={64}
+          height={60}
         />
         <span>Show Pluss Expo</span>
       </Link>

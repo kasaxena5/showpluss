@@ -1,5 +1,6 @@
 export const ASSETS = {
   brand: {
+    logo: "/assets/brand/show-pluss-logo.png",
     symbol: "/assets/brand/show-pluss-symbol.svg",
   },
   countries: {
@@ -44,7 +45,6 @@ export const ASSETS = {
     heroExhibitionStand: "/assets/photographs/hero-exhibition-stand.jpg",
     heroIndiaPavilion: "/assets/photographs/hero-india-pavilion.jpg",
     projectExhibitionStand: "/assets/photographs/project-tile-141-119-source-1.jpg",
-    projectCustomBooth: "/assets/photographs/project-tile-141-121-source-1.jpg",
     projectBrandLedDesign: "/assets/photographs/project-tile-141-123-source-1.png",
     projectTradeFairBuild: "/assets/photographs/project-tile-141-127-source-1.jpg",
     projectStandGraphics: "/assets/photographs/hero-exhibition-stand.jpg",
